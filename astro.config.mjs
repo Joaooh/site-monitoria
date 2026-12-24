@@ -6,6 +6,7 @@ import sitemap from "@astrojs/sitemap";
 // https://astro.build/config
 export default defineConfig({
   site: "https://site-monitoria-blue.vercel.app",
+  trailingSlash: "never",
   integrations: [react(), sitemap()],
   image: {
     domains: ["img.youtube.com"],

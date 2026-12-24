@@ -22,6 +22,11 @@ const {
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
+const canonicalPath =
+  currentPath !== "/" && currentPath.endsWith("/")
+    ? currentPath.slice(0, -1)
+    : currentPath;
+const canonicalUrl = new URL(canonicalPath, Astro.site || Astro.url).href;
 ---
 
 <!doctype html>
@@ -42,24 +47,21 @@ const currentPath = Astro.url.pathname;
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Monitoria de TI - CEUB" />
-    <meta property="og:url" content={Astro.url} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(image, Astro.url).href} />
+    <meta property="og:image" content={new URL(image, Astro.site || Astro.url).href} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content={Astro.url} />
+    <meta name="twitter:url" content={canonicalUrl} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={new URL(image, Astro.url).href} />
+    <meta name="twitter:image" content={new URL(image, Astro.site || Astro.url).href} />
     <meta name="twitter:image:alt" content={title} />
 
     <!-- Canonical URL -->
-    <link
-      rel="canonical"
-      href={new URL(currentPath, Astro.site || Astro.url).href}
-    />
+    <link rel="canonical" href={canonicalUrl} />
 
     <meta name="theme-color" content="#662c92" />
     <link rel="icon" type="image/png" href="/favicon.png" />

@@ -9,7 +9,7 @@ import img3D from "@assets/mago/oficinas/monitoria-blender.png";
 /*
  * COMO CADASTRAR UMA OFICINA:
  * Preencha o bloco no array abaixo. 'linkInscricao' é o caminho da URL que abrirá
- * a página detalhada da oficina (ex: "/oficinas/oficina-de-web").
+ * a página detalhada da oficina (ex: "/oficinas/oficina-web").
  * Importe a imagem correspondente lá no topo de assets/mago/oficinas.
  */
 

@@ -1,4 +1,18 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/oficinas/oficina-de-web",
+      "destination": "/oficinas/oficina-web",
+      "permanent": true
+    },
+    {
+      "source": "/oficinas/criacao-de-personagens-3d",
+      "destination": "/oficinas/modelagem-3d",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
